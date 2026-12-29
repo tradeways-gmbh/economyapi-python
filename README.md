@@ -43,12 +43,13 @@ Each row shows when the estimate became available and the number of jobs in thou
 Set `ECONOMYAPI_API_KEY` in your environment to use `EconomyApi()` without a prompt.
 
 - Use `client.series.observations()` for one value per period or `client.series.versions()` for the full revision history.
-- For pandas, install `pip install 'economyapi[pandas]'` and call `.to_df()` on the results.
+- For pandas, run `pip install 'economyapi[pandas]'` and call `.to_df()` on the results.
+- `AsyncEconomyApi` has the same methods for `asyncio`.
 - Run `economyapi sync` to generate all the methods available to your key. Then import `EconomyApi` from `economyapi_account`.
 
 ## Connect an AI assistant
 
-The [MCP server](https://economyapi.com/mcp-server) works with the same key. To connect Codex, set `ECONOMYAPI_API_KEY` and run the following command in your terminal.
+The MCP server works with the same key. [Its page](https://economyapi.com/mcp-server) shows the setup for Claude Code and other clients. For Codex, set `ECONOMYAPI_API_KEY` and run:
 
 ```sh
 codex mcp add economyapi \
