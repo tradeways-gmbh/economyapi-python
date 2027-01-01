@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "economyapi"
-version = "0.6.0"
+version = "0.6.1"
 description = "Python client of Economy API: official economic and market data with every revision."
 readme = "README.md"
 license = "MIT"

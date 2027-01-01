@@ -48,9 +48,13 @@ Query: TypeAlias = dict[str, str]
 
 
 def url_path(template: str, *ids: str) -> str:
-    """The path with its segments filled in; an id with a slash is several of them."""
+    """The path with its segments filled in.
+
+    An id with a slash is several of them, unless there is one segment for each id.
+    """
     names = re.findall(r"\{(\w+)\}", template)
-    parts = [part for value in ids for part in value.split("/")]
+    whole = len(ids) == len(names)
+    parts = [part for value in ids for part in ([value] if whole else value.split("/"))]
     if len(parts) != len(names) or any(part in ("", ".", "..") for part in parts):
         raise ValueError(f"{'/'.join(ids)!r} is no id of the form {'/'.join(names)}")
     segments = iter(parts)

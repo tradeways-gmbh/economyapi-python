@@ -4,6 +4,8 @@ The official Python client for [Economy API](https://economyapi.com). Fetch econ
 
 [API reference](https://economyapi.com/reference) · [Free sample](https://economyapi.com/sample) · [MCP server](https://economyapi.com/mcp-server)
 
+**Example notebook:** [US Payroll Revisions: what the market saw vs. what the data says today](https://github.com/tradeways-gmbh/economyapi-python/blob/main/notebooks/us-payroll-revisions.ipynb). Compares the US job numbers reported on release day with the revised figures published two months later, using the free payroll CSV.
+
 ## Quickstart
 
 Install the client with Python 3.11 or later.

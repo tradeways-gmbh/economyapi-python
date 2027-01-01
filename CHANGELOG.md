@@ -2,9 +2,19 @@
 
 During the API v2 beta, minor releases can introduce breaking changes. Patch releases contain fixes and backward-compatible additions.
 
+## 0.6.1 (2027-01-01)
+
+`page.meta.coverage` now also comes with an empty page where the gaps of the data are not known. An empty page without it means that nothing existed.
+
+An id that contains a slash, as some polls have, now reaches a read with one id in its path.
+
+Adds the US Payroll Revisions example notebook (`notebooks/us-payroll-revisions.ipynb`).
+
 ## 0.6.0 (2026-12-29)
 
 Use `client.account.get().history_from` for the first day of the sample. The account response no longer includes `sample.options_from`. If you generated a client for your account, run `economyapi sync` again.
+
+The documentation now says which `period` a long-run forecast and a fiscal quarter of 13 or 14 weeks have, and that a filter by `publisher` includes company earnings in `client.series.list`.
 
 ## 0.5.0 (2026-12-29)
 
@@ -59,7 +69,7 @@ Also changed:
 
 - `client.filings.list` answers every form a company filed since 1993, where it answered 8-K filings alone: add `form=["8-K", "8-K/A"]` for those. A filing also states its `companies`, `filing_date`, `report_date` and `primary_document`.
 - `client.futures.cot` reaches back to 1986 with `report="legacy"` and to June 2006 with the others, or to the first report of the market. It covers seven more roots, traded in London, such as `B` (Brent) and `G` (gasoil), since 2011. `long` and `short` can be negative in a few reports from 1987 to 1989.
-- `client.series.list(topic="forecasts")` lists surveys of forecasters and central bank projections. A period is the one a value is a forecast of, and `versions` answers what each round expected.
+- `client.series.list(topic="forecasts")` lists surveys of forecasters and central bank projections. A period is the one a value is a forecast of, and `versions` answers what each round expected. A forecast for several years or the longer run has a period for each round instead, the quarter it was made in.
 
 ## 0.2.0 (2026-12-24)
 
